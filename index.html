@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>OceanCV – CV Scoring System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>🌊 OceanCV</h2>
+<ul>
+<li onclick="showPage('dashboard')">Dashboard</li>
+<li onclick="showPage('upload')">Upload</li>
+<li onclick="showPage('ranking')">Ranking</li>
+<li onclick="showPage('criteria')">Tiêu chí</li>
+</ul>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page active">
+<div class="stats">
+
+<div class="stat card">
+<h3>Total CV</h3>
+<p id="totalCV">0</p>
+</div>
+
+<div class="stat card">
+<h3>Average Score</h3>
+<p id="avgScore">0%</p>
+</div>
+
+</div>
+
+<div class="card">
+<canvas id="barChart"></canvas>
+</div>
+
+</div>
+
+<!-- UPLOAD -->
+<div id="upload" class="page">
+<div class="card">
+
+<h2>Upload CV</h2>
+
+<textarea id="jd" placeholder="Paste Job Description..."></textarea>
+
+<input type="file" id="files" multiple accept=".txt">
+
+<br><br>
+<button onclick="analyze()">Analyze CV</button>
+
+</div>
+</div>
+
+<!-- RANKING -->
+<div id="ranking" class="page">
+<div class="card">
+
+<h2>Ranking</h2>
+<button onclick="exportCSV()">Export CSV</button>
+
+<table id="table">
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Total</th>
+<th>Classification</th>
+<th>Detail</th>
+</tr>
+</table>
+
+</div>
+
+<div class="card">
+<h3>Radar Breakdown</h3>
+<canvas id="radarChart"></canvas>
+</div>
+
+</div>
+
+<!-- CRITERIA -->
+<div id="criteria" class="page">
+<div class="card">
+<h2>BẢNG TIÊU CHÍ 100 ĐIỂM</h2>
+<p>Hình thức (10) | Mục tiêu (10) | Kinh nghiệm (40) | Kỹ năng (20) | Học vấn (10) | Dự án (10)</p>
+</div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
